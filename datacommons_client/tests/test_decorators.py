@@ -40,6 +40,10 @@ def test_importerror_handling(monkeypatch):
 
     # Reload the module so that a new check of Pandas is performed
     import datacommons_client.utils.decorators
+
+    # The reload sets pd to None; have monkeypatch restore it at teardown.
+    monkeypatch.setattr(datacommons_client.utils.decorators, "pd",
+                        datacommons_client.utils.decorators.pd)
     importlib.reload(datacommons_client.utils.decorators)
 
   # Ensure pd is set to None
